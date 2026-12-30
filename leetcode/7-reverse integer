@@ -1,9 +1,14 @@
 class Solution:
     def reverse(self, x: int) -> int:
-        rev=str(abs(x))[::-1]
-        rev=int(rev)
-        if x<0:
-            rev=-int(rev)
+        rev = str(abs(x))[::-1]
+        rev = rev.lstrip("0") or "0"
+        if x < 0:
+            limit = "2147483648"
         else:
-            rev = int(rev)
+            limit = "2147483647"
+        if len(rev) > 10 or (len(rev) == 10 and rev > limit):
+            return 0
+        rev = int(rev)
+        if x < 0:
+            rev = -rev
         return rev
